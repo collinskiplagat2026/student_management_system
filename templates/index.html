@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+    <h2>Add and manage students</h2>
+
+    <form action="{{ url_for('add_student') }}" method="POST">
+        <label for="name">Name:</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Student Name"
+            required
+        >
+        <label for="age">Age:</label>
+        <input
+            type="number"
+            name="age"
+            placeholder="Age"
+            required
+        >
+        <label for="grade">Grade:</label>
+        <input
+            type="text"
+            name="grade"
+            placeholder="Grade"
+            required
+        >
+        <label for="school">School:</label>
+
+
+        <input
+            type="text"
+            name="school"
+            placeholder="School"
+            required
+        >
+        <label for="email">Email:</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required
+        >
+
+        <button type="submit">
+            Add Student
+        </button>
+
+    </form>
+
+
+    <h2>Student List</h2>
+
+    {% if students %}
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Grade</th>
+                    <th>School</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.grade }}</td>
+                        <td>{{ student.school }}</td>
+                        <td>{{ student.email }}</td>
+
+                        <td>
+                            <form
+                                action="{{ url_for('delete_student', student_id=student.id) }}"
+                                method="POST"
+                            >
+                                <button type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p>No students found.</p>
+
+    {% endif %}
+
+</body>
+</html>

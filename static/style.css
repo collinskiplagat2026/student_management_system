@@ -1,0 +1,182 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Page */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+}
+
+
+/* Title */
+h1 {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    font-weight: 700;
+
+    background: linear-gradient(to right, #7c3aed, #ff7a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Subtitle */
+h2 {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+
+/* Form */
+form {
+    width: 400px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+}
+
+
+
+input {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 7px;
+
+    font-size: 15px;
+}
+
+
+/* Input focus */
+input:focus {
+    outline: none;
+    border-color: #7c3aed;
+}
+
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 11px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: linear-gradient(to right, #7c3aed, #ff7a00);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+button:hover {
+    opacity: 0.9;
+}
+
+
+
+h2:nth-of-type(2) {
+    margin-top: 40px;
+}
+
+
+
+table {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    border-collapse: collapse;
+    background: white;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+
+
+th {
+    background: #7c3aed;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+
+tr:hover {
+    background: #f8f5ff;
+}
+
+
+
+td button {
+    width: auto;
+    padding: 7px 12px;
+   background: linear-gradient(to right, #7c3aed, #ff7a00);
+}
+
+
+
+td button:hover {
+    background: #b91c1c;
+}
+
+
+/* No students */
+p {
+    text-align: center;
+    margin-top: 20px;
+    color: #777;
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    form {
+        width: 90%;
+    }
+
+    table {
+        width: 95%;
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
